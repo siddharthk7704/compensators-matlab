@@ -1,0 +1,213 @@
+╔════════════════════════════════════════════════════════════════╗
+║           PROBLEM 1: LAG COMPENSATOR DESIGN                    ║
+╚════════════════════════════════════════════════════════════════╝
+ 
+Given System: G(s) = K/[s(s+2)(s+5)]
+Requirements:
+  - Phase Margin (PM) ≥ 45°
+  - Steady-state error for unit ramp ≤ 0.4
+  - System must be stable
+  - Use LAG compensator
+ 
+Required Kv ≥ 2.5
+Initial K (from ess requirement) = 25
+Note: We will use lag compensator to improve steady-state error
+ 
+UNCOMPENSATED SYSTEM PERFORMANCE:
+  Gain Margin = 8.9432 dB at ω = 3.1623 rad/s
+  Phase Margin = 29.0851° at ω = 1.7667 rad/s
+ 
+>>> ITERATION 1 <<<
+Step 1: Target PM = 50° (including safety margin)
+Step 2: New gain crossover ω_gc = 1.0642 rad/s
+Step 3: Magnitude at ω_gc = 6.1435 dB
+Step 4: Attenuation β = 2.0285
+Step 5: Corner frequency = 0.10642 rad/s
+Step 6: Time constant τ = 9.3969 s
+Step 7: Zero = -0.10642 rad/s
+Step 8: Pole = -0.052461 rad/s
+Step 9: Achieved PM = 46.9837°
+✓ Design Successful!
+ 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FINAL LAG COMPENSATOR DESIGN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Gc(s) = (9.3969s + 1.0000) / (19.0616s + 1.0000)
+Gc(s) = (s + 0.1064) / (s + 0.0525)
+DC Gain of Gc(s) = 1/β = 1/2.0285 = 0.4930
+ 
+Open-loop compensated system:
+G₀(s) = G(s) × Gc(s)
+Numerator coefficients: 0.0000  0.0000  0.0000  234.9235  25.0000  
+Denominator coefficients: 19.0616  134.4313  197.6161  10.0000  0.0000  
+
+G₀(s) = 12.3244(s + 0.1064) / [s(s + 2)(s + 5)(s + 0.0525)]
+Overall DC Gain Kv = 12.3244 (includes 1/β factor)
+ 
+COMPENSATED SYSTEM PERFORMANCE:
+  Gain Margin = 14.7498 dB at ω = 3.102 rad/s
+  Phase Margin = 46.9837° at ω = 1.0673 rad/s
+ 
+╔════════════════════════════════════════════════════════════════╗
+║           PROBLEM 2: LEAD COMPENSATOR DESIGN                   ║
+╚════════════════════════════════════════════════════════════════╝
+ 
+Given System: G(s) = K/[s(s+1)(s+4)]
+Requirements:
+  - Phase Margin (PM) ≥ 30°
+  - Steady-state error for unit ramp ≤ 0.5
+  - System must be stable
+  - Use LEAD compensator
+ 
+Required Kv ≥ 2
+Initial K (from ess requirement) = 8
+UNCOMPENSATED SYSTEM PERFORMANCE:
+  Gain Margin = 7.9588 dB at ω = 2 rad/s
+  Phase Margin = 22.5359° at ω = 1.2157 rad/s
+ 
+>>> ITERATION 1 <<<
+Step 1: Required phase lead φ_max = 12.4641°
+Step 2: Alpha (α) = 0.64497
+Step 3: Compensator adds 1.9046 dB at ω_m
+Step 4: Target magnitude = -0.9523 dB
+Step 5: ω_m = 1.2973 rad/s
+Step 6: Time constant τ = 0.95978 s
+Step 7: Zero = -1.0419 rad/s
+Step 8: Pole = -1.6154 rad/s
+Step 9: Achieved PM = 28.9186°
+✗ Requirements not met. Repeating with adjusted parameters...
+ 
+>>> ITERATION 2 <<<
+Step 1: Required phase lead φ_max = 15.4641°
+Step 2: Alpha (α) = 0.57899
+Step 3: Compensator adds 2.3733 dB at ω_m
+Step 4: Target magnitude = -1.1867 dB
+Step 5: ω_m = 1.3154 rad/s
+Step 6: Time constant τ = 0.99909 s
+Step 7: Zero = -1.0009 rad/s
+Step 8: Pole = -1.7287 rad/s
+Step 9: Achieved PM = 30.2778°
+✓ Design Successful!
+ 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FINAL LEAD COMPENSATOR DESIGN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Gc(s) = (0.9991s + 1.0000) / (0.5785s + 1.0000)
+Gc(s) = (s + 1.0009) / (s + 1.7287)
+DC Gain of Gc(s) = 1/α = 1/0.5790 = 1.7272
+ 
+Open-loop compensated system:
+G₀(s) = G(s) × Gc(s)
+Numerator coefficients: 0.0000  0.0000  0.0000  7.9927  8.0000  
+Denominator coefficients: 0.5785  3.8923  7.3139  4.0000  0.0000  
+
+G₀(s) = 13.8172(s + 1.0009) / [s(s + 1)(s + 4)(s + 1.7287)]
+Overall DC Gain Kv = 13.8172 (includes 1/α factor)
+ 
+COMPENSATED SYSTEM PERFORMANCE:
+  Gain Margin = 9.1417 dB at ω = 2.6288 rad/s
+  Phase Margin = 30.2778° at ω = 1.4433 rad/s
+ 
+╔════════════════════════════════════════════════════════════════╗
+║         PROBLEM 3: LAG-LEAD COMPENSATOR DESIGN                 ║
+╚════════════════════════════════════════════════════════════════╝
+ 
+Given System: G(s) = K/[s(s+3)(s+5)]
+Requirements:
+  - Phase Margin (PM) ≥ 40°
+  - Steady-state error for unit ramp ≤ 0.2
+  - System must be stable
+  - Use LAG-LEAD compensator
+ 
+
+K_initial =
+
+    75
+
+Required Kv ≥ 5
+Starting with K = 75
+ 
+UNCOMPENSATED SYSTEM PERFORMANCE:
+  Gain Margin = 4.0824 dB at ω = 3.873 rad/s
+  Phase Margin = 13.7165° at ω = 3.0178 rad/s
+ 
+>>> ITERATION 1 <<<
+ 
+>>> LEAD COMPENSATOR DESIGN (BASED ON UNCOMPENSATED G(s)) <<<
+Step 1: Phase deficit = 26.2835°
+Step 2: Safety margin = 5°
+Step 3: Required phase lead φ_max = 31.2835°
+Step 4: Alpha (α) = 0.31642 (from φ_max formula)
+Step 5: Lead compensator provides 4.9974 dB boost
+Step 6: Place max phase at ω_m = 3.5259 rad/s
+        (where |G(jω)| = -2.4987 dB on UNCOMPENSATED system)
+Step 7: τ_lead = 0.50419 s
+Step 8: Lead zero at s = -1.9834 rad/s
+Step 9: Lead pole at s = -6.2682 rad/s
+Step 10: Gc_lead(s) = (s + 1.9834)/(s + 6.2682)
+ 
+>>> LAG COMPENSATOR DESIGN (BASED ON UNCOMPENSATED G(s)) <<<
+Step 1: Target PM for lag design = 45°
+Step 2: Find where phase = -135° on UNCOMPENSATED system
+Step 3: This occurs at ω = 1.5671 rad/s
+Step 4: Magnitude there = 8.6227 dB
+Step 5: Required attenuation β = 2.6986
+        (to move crossover to 1.5671 rad/s)
+Step 6: Lag corner at ω = 0.15671 rad/s (decade below crossover)
+Step 7: τ_lag = 6.3812 s
+Step 8: Lag zero at s = -0.15671 rad/s
+Step 9: Lag pole at s = -0.058072 rad/s
+Step 10: Gc_lag(s) = (s + 0.15671)/(s + 0.058072)
+ 
+>>> CASCADING INDEPENDENT LEAD AND LAG COMPENSATORS <<<
+Gc(s) = Gc_lead(s) × Gc_lag(s)
+      = [(s+1.9834)/(s+6.2682)] × [(s+0.15671)/(s+0.058072)]
+ 
+NOTE: Both compensators designed independently on G(s), then cascaded
+ 
+CASCADED SYSTEM PERFORMANCE:
+  Gain Margin = 14.7818 dB
+  Phase Margin = 60.116°
+  Velocity constant Kv = 5
+ 
+✓ Phase Margin requirement met!
+✓ Velocity constant requirement met!
+✓ Design Successful!
+ 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FINAL LAG-LEAD COMPENSATOR DESIGN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Gc_lead(s) = (0.5042s + 1.0000) / (0.1595s + 1.0000)
+           = (s + 1.9834) / (s + 6.2682)  [DC Gain = 1/α = 3.1604]
+Gc_lag(s)  = (6.3812s + 1.0000) / (17.2201s + 1.0000)
+           = (s + 0.1567) / (s + 0.0581)  [DC Gain = 1/β = 0.3706]
+ 
+Gc(s) = Gc_lead(s) × Gc_lag(s)
+Gc(s) = (s + 1.9834)(s + 0.1567) / [(s + 6.2682)(s + 0.0581)]
+DC Gain of Gc(s) = (1/α)(1/β) = 3.1604 × 0.3706 = 1.1711
+ 
+Open-loop compensated system:
+
+G₀(s) = 87.8344(s + 1.9834)(s + 0.1567) / [s(s + 3)(s + 5)(s + 6.2682)(s + 0.0581)]
+Overall Kv = Inf (requirement: ≥5.0)
+ 
+COMPENSATED SYSTEM PERFORMANCE:
+  Gain Margin = 14.7818 dB at ω = 6.3395 rad/s
+  Phase Margin = 60.116° at ω = 1.9435 rad/s
+╔════════════════════════════════════════════════════════════════╗
+║                    COMPREHENSIVE SUMMARY                       ║
+╚════════════════════════════════════════════════════════════════╝
+ 
+PROBLEM         | COMPENSATOR          | GM (dB)      | PM (°)       | STATUS  
+--------------------------------------------------------------------------------
+P1: Uncomp.     | None                 |         8.94 |        29.09 |        ✗
+P1: Lag         | Gc_lag(s)            |        14.75 |        46.98 |        ✓
+--------------------------------------------------------------------------------
+P2: Uncomp.     | None                 |         7.96 |        22.54 |        ✗
+P2: Lead        | Gc_lead(s)           |         9.14 |        30.28 |        ✓
+--------------------------------------------------------------------------------
+P3: Uncomp.     | None                 |         4.08 |        13.72 |        ✗
+P3: Lag-Lead    | Gc_laglead(s)        |        14.78 |        60.12 |        ✓
+
+All compensators designed successfully with stable systems!
+Check the figures for detailed Bode plots with marked margins.
